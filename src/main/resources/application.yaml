@@ -1,0 +1,28 @@
+
+server:
+  port: 8761   # Port where the Eureka Server runs
+
+spring:
+  application:
+    name: eureka-server
+  cloud:
+    compatibility-verifier:
+      enabled: false  # Disable version compatibility check (useful for Spring Cloud 2023+)
+
+eureka:
+  client:
+    register-with-eureka: false   # Don't register the Eureka server as a client
+    fetch-registry: false         # Don't fetch registry data from other servers
+    service-url:
+      defaultZone: http://localhost:8761/eureka/   # URL clients will use to register
+
+  server:
+    enable-self-preservation: true  # Prevent accidental deregistration in case of network delay
+    eviction-interval-timer-in-ms: 60000  # Frequency (ms) for cleaning up expired instances
+
+logging:
+  level:
+    com.netflix.eureka: INFO
+    com.netflix.discovery: INFO
+  file:
+    name: logs/eureka-server.log
