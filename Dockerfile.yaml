@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  kafka:
+    image: confluentinc/cp-kafka:7.5.0
+    container_name: kafka
+    ports:
+      - "8762:8762"
+
+
+#  PS D:\applications\git-projects\udemy-aws> cd order
+#  PS D:\applications\git-projects\udemy-aws\order> git remote add origin https://github.com/apilaka/order.git
+#  PS D:\applications\git-projects\udemy-aws\order> git push -u origin master

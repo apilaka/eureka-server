@@ -1,0 +1,3 @@
+PS D:\applications\git-projects\udemy-aws> cd order
+PS D:\applications\git-projects\udemy-aws\order> git remote add origin https://github.com/apilaka/order.git
+PS D:\applications\git-projects\udemy-aws\order> git push -u origin master
