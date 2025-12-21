@@ -1,13 +1,8 @@
-version: "3.8"
-
-services:
-  kafka:
-    image: confluentinc/cp-kafka:7.5.0
-    container_name: kafka
-    ports:
-      - "8762:8762"
-
-
+FROM eclipse-temurin:17-jdk
+WORKDIR /app
+COPY target/*.jar eureka-server-1.0.0.jar
+EXPOSE 9761
+ENTRYPOINT ["java","-jar","eureka-server-1.0.0.jar"]
 #  PS D:\applications\git-projects\udemy-aws> cd order
 #  PS D:\applications\git-projects\udemy-aws\order> git remote add origin https://github.com/apilaka/order.git
 #  PS D:\applications\git-projects\udemy-aws\order> git push -u origin master
